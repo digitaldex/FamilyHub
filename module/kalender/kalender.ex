@@ -22,6 +22,7 @@ defmodule FamilyHub.Modul.Kalender do
       %{name: :wochen, titel: "Wochen", typ: :zahl, min: 2, max: 6, standard: 5, wenn: %{ansicht: "Monat"}},
       %{name: :ort, titel: "Ort anzeigen", typ: :ja_nein, standard: true, wenn: %{ansicht: "Liste"}},
       %{name: :kw, titel: "Kalenderwoche", typ: :ja_nein, standard: true, wenn: %{ansicht: "Monat"}},
+      %{name: :termingroesse, titel: "Größe der Termine", typ: :zahl, min: 50, max: 150, schritt: 5, einheit: " %", standard: 90},
       %{name: :kalender, titel: "Kalender", typ: :kalender, standard: nil}
     ]
   end

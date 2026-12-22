@@ -10,7 +10,7 @@ defmodule FamilyHub.Modul do
   Dazu kommt ein Eintrag in der Liste `@module` unten. Mehr ist nicht nötig.
 
   Einstellungen sind Felder `%{name:, titel:, typ:, standard:}`. Typen: `:ja_nein`,
-  `:zahl` (mit `min`, `max`), `:auswahl` (mit `werte`), `:text` und `:absatz` (mit `max`),
+  `:zahl` (mit `min`, `max`, dazu `schritt` und `einheit` für den Regler), `:auswahl` (mit `werte`), `:text` und `:absatz` (mit `max`),
   `:kalender` und `:messwerte` (Liste von Nummern, `nil` = alle), `:messwert` (eine Nummer oder
   `nil`, Text dafür in `leer`). Module mit `:messwert` bekommen zusätzlich `werte`. Mit `wenn: %{feld: wert}` erscheint ein Feld im
   Editor nur, wenn ein anderes diesen Wert hat.

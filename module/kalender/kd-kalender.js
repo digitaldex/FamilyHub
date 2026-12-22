@@ -1,6 +1,6 @@
 // <kd-kalender>: Termine als Liste, Woche oder Monat.
 // Bekommt über die Eigenschaft "zustand":
-// {einstellungen: {ansicht, tage, wochen, ort, kw, kalender}, daten: {kalender, termine}, sprache, zeitzone}
+// {einstellungen: {ansicht, tage, wochen, ort, kw, termingroesse, kalender}, daten: {kalender, termine}, sprache, zeitzone}
 // Termine tragen Ortszeit als Text ("2026-12-22" ganztägig, ende exklusiv; sonst "2026-12-22T17:00").
 // Es wird nie in Zeitzonen umgerechnet: nur Textvergleich und Rechnung mit Tageszahlen.
 const NS_KAL = "http://www.w3.org/2000/svg";
@@ -70,7 +70,7 @@ class KdKalender extends HTMLElement {
       .tag{margin-bottom:.9em}
       .tag h4{margin:0 0 .25em;font-weight:400;font-size:.82em;border-bottom:1px solid rgb(255 255 255/.4);padding-bottom:.15em}
       .tag h4 b{font-weight:300;font-size:1.6em;margin-right:.25em}
-      .t{display:grid;grid-template-columns:4.9em minmax(0,1fr);font-size:.78em;border-left:.22em solid;padding:.18em 0 .18em .45em;margin-top:.25em}
+      .t{display:grid;grid-template-columns:4.9em minmax(0,1fr);font-size:calc(.78em*var(--t,1));border-left:.22em solid;padding:.18em 0 .18em .45em;margin-top:.25em}
       .t b{font-weight:500}
       .t small{grid-column:2;color:inherit;font-size:.82em;opacity:.8}
       .sy{width:1em;height:1em;vertical-align:-.13em;margin-right:.3em;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
@@ -83,7 +83,7 @@ class KdKalender extends HTMLElement {
       .z>b{display:inline-block;font-weight:300;font-size:1.4em;line-height:1.35em;min-width:1.35em}
       .z.heute>b{background:#d11a1a;border-radius:50%;font-weight:400}
       .z.alt{opacity:.5}
-      .b{font-size:.56em;line-height:1.5;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:.2em;padding:0 .3em;margin-top:.12em}
+      .b{font-size:calc(.56em*var(--t,1));line-height:1.5;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:.2em;padding:0 .3em;margin-top:.12em}
       .b .sy{width:1em;height:1em}
       .b.mehr{opacity:.8;background:none}
       .we{height:100%;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:.3em}
@@ -261,12 +261,15 @@ class KdKalender extends HTMLElement {
       console.error("kd-kalender", f);
       m = { a: "fehler" };
     }
+    // eigene Schriftgröße nur für die Termine; ändert auch, wie viele hineinpassen
+    m.gr = zahl(this.#z.einstellungen?.termingroesse, 50, 150, 90) / 100;
     const sig = JSON.stringify(m);
     if (sig === this.#sig) return;
     this.#sig = sig;
     this.#ansicht = m.a;
     const w = this.#wurzel;
     w.replaceChildren();
+    w.style.setProperty("--t", String(m.gr));
     this.#versteckt = [];
     try {
       if (m.a === "hinweis") w.append(el("div", "h", m.text));
@@ -383,7 +386,8 @@ class KdKalender extends HTMLElement {
       const zellen = w.querySelectorAll(".zelle");
       const probe = w.querySelector(".zelle .b:not(.mehr)");
       if (zellen.length && probe) {
-        const hz = zellen[0].clientHeight, hn = zellen[0].firstElementChild.getBoundingClientRect().height;
+        // Höhe der Woche messen, nicht der Zelle: Die wächst mit ihren Terminen über die Woche hinaus
+        const hz = zellen[0].parentElement.clientHeight, hn = zellen[0].firstElementChild.getBoundingClientRect().height;
         const hb = probe.getBoundingClientRect().height + (parseFloat(getComputedStyle(probe).marginTop) || 0);
         const platz = hb > 0 ? Math.floor((hz - hn + 0.5) / hb) : 0;
         for (const z of zellen) {

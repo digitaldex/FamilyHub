@@ -63,7 +63,7 @@ Damit es sich auch ohne neuen Zustand aktualisiert, fehlt noch ein Zeitgeber, si
 | Typ | Weitere Angaben | Feld im Editor |
 |---|---|---|
 | `:ja_nein` | | Schalter |
-| `:zahl` | `min`, `max` | Schieberegler |
+| `:zahl` | `min`, `max`, wahlweise `schritt` und `einheit` | Schieberegler |
 | `:auswahl` | `werte` (Liste von Texten) | Auswahlliste |
 | `:text`, `:absatz` | `max` | Eingabefeld |
 | `:kalender`, `:messwerte` | | Auswahl der Kalender bzw. Messwerte, `nil` = alle |

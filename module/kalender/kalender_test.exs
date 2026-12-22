@@ -9,7 +9,8 @@ defmodule FamilyHub.Modul.KalenderTest do
     "wochen" => 5,
     "ort" => true,
     "kw" => true,
-    "kalender" => nil
+    "kalender" => nil,
+    "termingroesse" => 90
   }
 
   test "Standardwerte gelten ohne Angaben" do

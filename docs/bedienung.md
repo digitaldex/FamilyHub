@@ -43,6 +43,8 @@ Fehlt eine Quelle, zeigt der Editor Beispieldaten und das Display einen kurzen H
 
 **Zwei getrennte Kalender:** das Kalendermodul zweimal einfügen und in jedem unten auswählen, welche Kalender es zeigt.
 
+**Größe der Termine:** Im Kalendermodul gibt es dafür einen eigenen Regler. Datum und Wochentage behalten ihre Größe.
+
 **Nachrichten** scrollen langsam, wenn nicht alle in die Fläche passen. Das lässt sich im Modul abschalten, was schwache Geräte entlastet.
 
 ## Layouts und Zeiten
