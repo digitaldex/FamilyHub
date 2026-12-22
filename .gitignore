@@ -1,0 +1,29 @@
+# Elixir/Phoenix
+/_build/
+/deps/
+/cover/
+/doc/
+/priv/static/assets/
+erl_crash.dump
+*.ez
+node_modules/
+
+# Daten und Geheimnisse
+/data/
+*.db
+*.db-*
+*.sqlite*
+*.key
+*.pem
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+
+# Lokal
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
+werkzeug/lokal.env

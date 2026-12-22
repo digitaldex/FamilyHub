@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Beispielzeitung – Tops</title>
+<link>https://www.example.org/</link>
+<description>Erfundene Meldungen, Aufbau wie bei großen Nachrichtenseiten.</description>
+<pubDate>Tue, 22 Dec 2026 08:47:16 +0100</pubDate>
+<image><title>Nicht mit dem Titel des Feeds verwechseln</title><url>https://www.example.org/logo.png</url></image>
+<atom:link href="https://www.example.org/index.rss" rel="self" type="application/rss+xml"/>
+<item>
+<title>Radweg: Stadt eröffnet neue Strecke &amp; feiert</title>
+<link>https://www.example.org/a#ref=rss</link>
+<description>Vier Kilometer, durchgehend beleuchtet – »endlich«, sagen Anwohner.</description>
+<content:encoded>Vier Kilometer, durchgehend beleuchtet – »endlich«, sagen Anwohner.</content:encoded>
+<category>Lokales</category>
+<guid isPermaLink="false">a</guid>
+<pubDate>Tue, 22 Dec 2026 06:10:00 +0100</pubDate>
+</item>
+<item>
+<title><![CDATA[Museum zeigt <b>Funde</b> aus der Römerzeit]]></title>
+<link>https://www.example.org/b</link>
+<description><![CDATA[<p>Kinder dürfen mitgraben.</p><script>alert(1)</script>]]></description>
+<guid isPermaLink="false">b</guid>
+<pubDate>Tue, 22 Dec 2026 04:40:00 GMT</pubDate>
+</item>
+</channel></rss>

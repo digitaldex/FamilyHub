@@ -1,0 +1,14 @@
+services:
+  familyhub:
+    image: ghcr.io/digitaldex/familyhub:latest
+    # Selbst bauen statt laden: Zeile oben auskommentieren, diese aktivieren
+    # build: .
+    container_name: familyhub
+    restart: unless-stopped
+    ports:
+      - "8090:8090"
+    volumes:
+      - daten:/data
+
+volumes:
+  daten:

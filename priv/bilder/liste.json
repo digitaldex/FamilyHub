@@ -1,0 +1,119 @@
+[
+ {
+  "schluessel": "m-nebelberge",
+  "name": "Nebelberge",
+  "zeit": "Morgen",
+  "art": "motiv"
+ },
+ {
+  "schluessel": "m-duenen",
+  "name": "Dünen",
+  "zeit": "Abend",
+  "art": "motiv"
+ },
+ {
+  "schluessel": "m-nebelwald",
+  "name": "Nebelwald",
+  "zeit": "Tag",
+  "art": "motiv"
+ },
+ {
+  "schluessel": "m-kueste",
+  "name": "Küste",
+  "zeit": "Abend",
+  "art": "motiv"
+ },
+ {
+  "schluessel": "m-polarlicht",
+  "name": "Polarlicht",
+  "zeit": "Nacht",
+  "art": "motiv"
+ },
+ {
+  "schluessel": "m-sternennacht",
+  "name": "Sternennacht",
+  "zeit": "Nacht",
+  "art": "motiv"
+ },
+ {
+  "schluessel": "f-berge-1",
+  "name": "Gletscher im Morgenlicht",
+  "zeit": "Morgen",
+  "art": "foto",
+  "urheber": "Olympic National Park / NPS (US-Regierung)",
+  "lizenz": "Public domain",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Clouds_glacier_close_mountains_sunrise_NPS_photo_2011_(22306015513).jpg"
+ },
+ {
+  "schluessel": "f-berge-2",
+  "name": "Bergkette über der Hochwiese",
+  "zeit": "Tag",
+  "art": "foto",
+  "urheber": "C. Bubar / Olympic National Park (NPS)",
+  "lizenz": "Public domain",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Island_trees_hurricane_hill_mountains_clouds_fall_cbubar_2015_(22983471961).jpg"
+ },
+ {
+  "schluessel": "f-wald-nebel-1",
+  "name": "Nebelwald",
+  "zeit": "Morgen",
+  "art": "foto",
+  "urheber": "D. Archuleta / Olympic National Park (NPS)",
+  "lizenz": "Public domain",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Foggy_path_trees_forest_coast_green_d_archuleta_2015_(22451266244).jpg"
+ },
+ {
+  "schluessel": "f-kueste-1",
+  "name": "Sonnenuntergang am Strand",
+  "zeit": "Abend",
+  "art": "foto",
+  "urheber": "T. Williams / Olympic National Park (NPS)",
+  "lizenz": "Public domain",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Beach_sunset_tall_trees_shadows_TWilliams_2015_(22946328226).jpg"
+ },
+ {
+  "schluessel": "f-see-1",
+  "name": "Kratersee",
+  "zeit": "Tag",
+  "art": "foto",
+  "urheber": "Vulturesong",
+  "lizenz": "CC0",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Crater_Lake_National_Park_-_HCP_-_October_13,_2022_-_036.jpg"
+ },
+ {
+  "schluessel": "f-nacht-polarlicht",
+  "name": "Polarlicht",
+  "zeit": "Nacht",
+  "art": "foto",
+  "urheber": "Engine9",
+  "lizenz": "CC0",
+  "quelle": "https://commons.wikimedia.org/wiki/File:EM108885.jpg"
+ },
+ {
+  "schluessel": "f-nacht-sterne",
+  "name": "Sternenhimmel über Felsen",
+  "zeit": "Nacht",
+  "art": "foto",
+  "urheber": "Tashi Ldawa",
+  "lizenz": "CC0",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Rock_Art_under_night_sky.jpg"
+ },
+ {
+  "schluessel": "f-winter-1",
+  "name": "Verschneiter Wald",
+  "zeit": "Tag",
+  "art": "foto",
+  "urheber": "B. Baccus / Olympic National Park (NPS)",
+  "lizenz": "Public domain",
+  "quelle": "https://commons.wikimedia.org/wiki/File:DeerPark_PeekofRidge_Trees_winter_scenic_BBaccus_NPS_photo_(22351189193).jpg"
+ },
+ {
+  "schluessel": "f-stadt-lichtspuren-1",
+  "name": "Stadt mit Lichtspuren",
+  "zeit": "Abend",
+  "art": "foto",
+  "urheber": "Pierre Blaché",
+  "lizenz": "CC0",
+  "quelle": "https://commons.wikimedia.org/wiki/File:Light_trails_near_Paris,_27_May_2022.jpg"
+ }
+]

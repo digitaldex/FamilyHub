@@ -1,0 +1,33 @@
+# Bildschirm schalten mit einem echten Broker (Mosquitto) im Testcontainer
+import json
+sh = lambda b: subprocess.run(b, shell=True, capture_output=True, text=True).stdout.strip()
+sh("apt-get install -y -qq mosquitto mosquitto-clients")
+open("/tmp/m.conf", "w").write("listener 1883 127.0.0.1\nallow_anonymous false\npassword_file /tmp/pw\nuser root\n")
+sh("pkill mosquitto; rm -f /tmp/pw; mosquitto_passwd -b -c /tmp/pw haus geheim")
+an = lambda: subprocess.Popen(["mosquitto", "-c", "/tmp/m.conf"], stdout=open("/tmp/broker.log", "a"), stderr=subprocess.STDOUT)
+pub = lambda w: sh(f"mosquitto_pub -u haus -P geheim -t familyhub/bildschirm -m {w}")
+sub = lambda t: sh(f"mosquitto_sub -u haus -P geheim -t '{t}' -C 1 -W 3")
+offen = lambda: len(os.listdir(f"/proc/{srv.pid}/fd"))
+print("     Prozess:", open(f"/proc/{srv.pid}/comm").read().strip(), offen(), "offene Dateien"); assert offen() > 10
+b = an(); time.sleep(1)
+with sync_playwright() as p:
+    c, a = angemeldet(p)
+    tv = bildschirm(c, a); schwarz = lambda: tv.locator("#bildschirm-buehne").is_hidden()
+    a.locator("[name=mqtt_an][type=checkbox]").check(); ok("Thema vorbelegt", bis(lambda: a.input_value("[name=thema]") == "familyhub/bildschirm"))
+    a.fill("#mqtt [name=host]", "127.0.0.1"); a.fill("#mqtt [name=user]", "haus"); a.fill("#mqtt [name=passwort]", "falsch"); a.click("#mqtt button")
+    ok("falsches Passwort gemeldet", bis(lambda: "lehnt Benutzer oder Passwort ab" in a.inner_text("main")))
+    a.fill("#mqtt [name=passwort]", "geheim"); a.locator("#mqtt [name=ha]").check(); a.click("#mqtt button"); ok("verbunden", bis(lambda: "verbunden mit 127.0.0.1" in a.inner_text("main")))
+    # ein zweites Programm mit demselben Benutzer stört nicht
+    zweit = subprocess.Popen(["mosquitto_sub", "-u", "haus", "-P", "geheim", "-t", "x"])
+    ok("Status am Broker: an", sub("familyhub/bildschirm/status") == "1")
+    t = time.time(); pub(0); ok("aus per MQTT", bis(schwarz)); print("     nach", round(time.time() - t, 2), "s")
+    ok("Status am Broker: aus", sub("familyhub/bildschirm/status") == "0"); pub(1); ok("an per MQTT", bis(lambda: not schwarz()))
+    e = json.loads(sub("homeassistant/switch/familyhub_1/config")); ok("Home Assistant: Schalter angekündigt", e["command_topic"] == "familyhub/bildschirm" and sub("familyhub/status") == "online")
+    a.click("text=Ausschalten testen"); ok("Testknopf", bis(schwarz)); a.click("text=Einschalten testen"); bis(lambda: not schwarz())
+    v = offen(); b.kill(); b.wait(); ok("Ausfall gemeldet", bis(lambda: "lampe an" not in (a.locator("section:has(#mqtt) .lampe").get_attribute("class") or "")))
+    time.sleep(25); n = offen(); ok(f"25 s ohne Broker: offene Dateien {v} -> {n}", n <= v + 1)
+    b = an(); ok("verbindet sich selbst neu", bis(lambda: "verbunden mit 127.0.0.1" in a.inner_text("main"), 70)); pub(0); ok("und schaltet wieder", bis(schwarz)); pub(1)
+    sh("mosquitto_passwd -b /tmp/pw haus anders"); b.kill(); b.wait(); b = an(); v = offen(); time.sleep(40); n = offen()
+    ok(f"Passwort am Broker geändert, 40 s: offene Dateien {v} -> {n}", n <= v + 1); ok("Grund sichtbar", "lehnt Benutzer oder Passwort ab" in a.inner_text("section:has(#mqtt)"))
+    a.set_viewport_size({"width": 1280, "height": 1900}); a.evaluate("document.querySelector('main').scrollTop = 0"); a.screenshot(path="/tmp/bild/displays.png"); zweit.kill(); print("Fehler:", fehler)
+b.kill()

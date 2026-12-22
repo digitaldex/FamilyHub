@@ -1,0 +1,33 @@
+with sync_playwright() as p:
+    c, a = angemeldet(p)
+    tv = bildschirm(c, a)
+    a.goto(S); a.wait_for_selector(".griff")
+    ok("Speichern erst bei Änderung möglich", a.is_disabled("text=Speichern"))
+    a.click(".auswahl button >> nth=0"); a.click(".auswahl button >> nth=0") if a.locator(".auswahl").count() else None
+    ok("Modul hinzugefügt und gewählt", a.locator(".griff").count() == 2 and a.locator(".griff.sel").count() == 1)
+    lage = lambda n: int(a.input_value(f"[data-lage={n}]"))
+    r = a.locator(".griff.sel").bounding_box(); x, y = r["x"] + r["width"] / 2, r["y"] + r["height"] / 2
+    k = a.locator(".tvrahmen").bounding_box()["width"] / 36
+    alt = lage("x"), lage("y")
+    a.mouse.move(x, y); a.mouse.down(); a.mouse.move(x - 5 * k, y + 20 * k, steps=6); a.mouse.up()
+    ok(f"Ziehen {alt} -> {(lage('x'), lage('y'))}", (lage("x"), lage("y")) == (alt[0] - 5, alt[1] + 20))
+    b0 = lage("b"), lage("h"); g = a.locator(".griff.sel i").bounding_box(); gx, gy = g["x"] + g["width"] / 2, g["y"] + g["height"] / 2
+    a.mouse.move(gx, gy); a.mouse.down(); a.mouse.move(gx + 3 * k, gy + 2 * k, steps=4); a.mouse.up()
+    ok("Größe ändern", (lage("b"), lage("h")) == (b0[0] + 3, b0[1] + 2))
+    a.mouse.move(gx + 3 * k, gy + 2 * k); a.mouse.down(); a.mouse.move(5000, 5000); a.mouse.up()
+    ok("bleibt im Raster", lage("x") + lage("b") == 36 and lage("y") + lage("h") == 64)
+    a.click("[aria-label=Rückgängig]"); ok("Rückgängig", lage("b") == b0[0] + 3)
+    a.click("[aria-label=Wiederholen]"); ok("Wiederholen", lage("x") + lage("b") == 36); a.click("[aria-label=Rückgängig]")
+    a.locator("label.q", has_text="Sekunden").locator("input").uncheck()
+    a.locator("input[type=range]").first.fill("200")
+    ok("TV vor dem Speichern unverändert", tv.locator("#bildschirm-buehne kd-uhr").count() == 1)
+    a.click("text=Speichern"); ok("TV springt um", bis(lambda: tv.locator("#bildschirm-buehne kd-uhr").count() == 2))
+    ok("gespeichert, Auswahl bleibt", bis(lambda: "Gespeichert" in a.inner_text(".leiste2")) and a.locator(".griff.sel").count() == 1)
+    a.screenshot(path="/tmp/bild/editor.png")
+    a.keyboard.press("Escape"); a.click(".ml >> nth=1 >> button >> nth=1"); a.keyboard.press("Control+s")
+    ok("Ausblenden wirkt am TV", bis(lambda: tv.locator("#bildschirm-buehne kd-uhr").count() == 1))
+    a.click(".ml >> nth=1 >> button >> nth=0"); a.locator(".griff.sel").focus(); a.keyboard.press("Delete")
+    ok("Löschen mit Taste", a.locator(".griff").count() == 1)
+    a.reload(); a.wait_for_selector(".griff"); ok("Ungespeichertes nach Neuladen weg", a.locator(".griff").count() == 2)
+    a.set_viewport_size({"width": 390, "height": 844}); time.sleep(.4); a.screenshot(path="/tmp/bild/handy.png")
+    print("Fehler:", fehler)

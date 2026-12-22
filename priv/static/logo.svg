@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#14404c"/>
+  <!-- Haus, dessen Wand ein hochkant hängender Bildschirm ist -->
+  <path d="M92 232 256 92l164 140" fill="none" stroke="#fff" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="152" y="222" width="208" height="206" rx="22" fill="#fff"/>
+  <path d="M186 268h92" stroke="#14404c" stroke-width="26" stroke-linecap="round"/>
+  <path d="M186 324h140" stroke="#4d97d1" stroke-width="20" stroke-linecap="round"/>
+  <path d="M186 374h104" stroke="#4c9a68" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="322" cy="268" r="17" fill="#ff5a4d"/>
+</svg>

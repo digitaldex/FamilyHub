@@ -1,0 +1,21 @@
+# Bildwechsel, Abdunkeln, eigenes Foto
+with sync_playwright() as p:
+    c, a = angemeldet(p)
+    tv = bildschirm(c, a)
+    bild = "[...document.querySelectorAll('#bildschirm-buehne .kd-grund img')].map(i => i.src.split('/').pop())"
+    ok("ein Bild da", bis(lambda: len(tv.evaluate(bild)) == 1))
+    a.goto(S + "/bilder"); a.wait_for_selector(".phx-connected")
+    ok("15 Bilder in der Galerie", a.locator(".gal figure").count() == 15)
+    alt = tv.evaluate(bild)[0]; tv.evaluate("window.marke = 1")
+    a.click("text=Nächstes Bild")
+    ok("überblendet: kurz beide", bis(lambda: len(tv.evaluate(bild)) == 2, 5)); ok("danach nur das neue", bis(lambda: len(tv.evaluate(bild)) == 1 and tv.evaluate(bild)[0] != alt, 5))
+    ok("ohne Neuladen der Seite, Uhr bleibt", tv.evaluate("window.marke === 1 && !!document.querySelector('kd-uhr')"))
+    a.locator("[name=dunkel]").fill("75"); ok("Abdunkeln sofort", bis(lambda: "0.75" in tv.evaluate("getComputedStyle(document.querySelector('.kd-grund > div')).backgroundColor")))
+    a.locator("[name=dunkel]").fill("40")
+    for _ in range(6): a.click("text=Nächstes Bild")
+    ok("schnelles Umschalten endet mit einem Bild", bis(lambda: len(tv.evaluate(bild)) == 1, 6))
+    tv.screenshot(path="/tmp/bild/probe.png")
+    a.set_input_files("#hochladen input", "/tmp/bild/probe.png"); ok("eigenes Foto hochgeladen", bis(lambda: a.locator(".gal figure").count() == 16, 20))
+    a.set_viewport_size({"width": 1280, "height": 2300}); a.evaluate("document.querySelectorAll('.gal img').forEach(i => i.loading = 'eager')")
+    bis(lambda: a.evaluate("[...document.querySelectorAll('.gal img')].every(i => i.complete && i.naturalWidth)"), 20); a.screenshot(path="/tmp/bild/galerie.png")
+    print("Fehler:", fehler)
