@@ -156,7 +156,7 @@ defmodule FamilyHubWeb.DisplaysLive do
         </span>
       </div>
       <div class="zwei">
-        <form id={"form-#{x.d.id}"} phx-change="aendern" phx-submit="aendern">
+        <form id={"form-#{x.d.id}"} phx-change="aendern" phx-auto-recover="ignore" phx-submit="aendern">
           <input type="hidden" name="_id" value={x.d.id} />
           <label>
             Name <input type="text" name="name" value={x.d.name} maxlength="40" phx-debounce="blur" />
@@ -188,7 +188,7 @@ defmodule FamilyHubWeb.DisplaysLive do
             {if x.d.gewollt, do: "Ausschalten testen", else: "Einschalten testen"}
           </button>
         </div>
-        <form id={"schalten-#{x.d.id}"} class="stapel" phx-change="schalten_aendern" phx-submit="schalten_aendern">
+        <form id={"schalten-#{x.d.id}"} class="stapel" phx-change="schalten_aendern" phx-auto-recover="ignore" phx-submit="schalten_aendern">
           <input type="hidden" name="_id" value={x.d.id} />
           <input type="hidden" name="mqtt_an" value="false" />
           <label class="q">
@@ -267,7 +267,7 @@ defmodule FamilyHubWeb.DisplaysLive do
       </p>
       <div>
         <div :for={l <- @layouts} class="layoutzeile" id={"layout-#{l.id}"}>
-          <form id={"layoutform-#{l.id}"} class="reihe weit" phx-change="layout_aendern" phx-submit="layout_aendern">
+          <form id={"layoutform-#{l.id}"} class="reihe weit" phx-change="layout_aendern" phx-auto-recover="ignore" phx-submit="layout_aendern">
             <input type="hidden" name="_id" value={l.id} />
             <input type="text" name="name" value={l.name} maxlength="40" aria-label="Name" phx-debounce="blur" />
             <input type="time" name="von" value={l.von} aria-label="Von" /> bis

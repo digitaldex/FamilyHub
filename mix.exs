@@ -4,7 +4,7 @@ defmodule FamilyHub.MixProject do
   def project do
     [
       app: :family_hub,
-      version: "1.2.0",
+      version: "1.2.1",
       elixir: "~> 1.20",
       # Jedes Anzeigemodul liegt vollständig in seinem Ordner unter module/
       elixirc_paths: ["lib", "module"] ++ if(Mix.env() == :test, do: ["test/support"], else: []),

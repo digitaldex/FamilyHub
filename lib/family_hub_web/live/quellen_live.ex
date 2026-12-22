@@ -126,7 +126,7 @@ defmodule FamilyHubWeb.QuellenLive do
   defp quelle(assigns) do
     ~H"""
     <div class="quelle" id={"quelle-#{@q.id}"}>
-      <form id={"form-q#{@q.id}"} class="reihe weit" phx-change="aendern" phx-submit="aendern">
+      <form id={"form-q#{@q.id}"} class="reihe weit" phx-change="aendern" phx-auto-recover="ignore" phx-submit="aendern">
         <input type="hidden" name="_id" value={@q.id} />
         <input :if={@q.art == "kalender"} type="color" name="farbe" value={@q.farbe} aria-label="Farbe" />
         <input :if={@q.art in ["kalender", "meldungen"]} type="text" class="weit" name="name" value={@q.name} maxlength="60" aria-label="Name" phx-debounce="blur" />

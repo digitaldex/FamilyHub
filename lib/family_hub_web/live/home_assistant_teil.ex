@@ -87,7 +87,7 @@ defmodule FamilyHubWeb.HomeAssistantTeil do
       <p :if={@fehler} class="fehlertext" role="alert">{@fehler}</p>
 
       <div :for={w <- @e["werte"]} class="quelle" id={"wert-#{w["id"]}"}>
-        <form id={"wertform-#{w["id"]}"} class="zeile weit" phx-change="wert" phx-submit="wert" phx-target={@myself}>
+        <form id={"wertform-#{w["id"]}"} class="zeile weit" phx-change="wert" phx-auto-recover="ignore" phx-submit="wert" phx-target={@myself}>
           <input type="hidden" name="_id" value={w["id"]} />
           <label>Name <input type="text" name="name" value={w["name"]} maxlength="30" phx-debounce="blur" /></label>
           <label>

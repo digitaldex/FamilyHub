@@ -81,7 +81,7 @@ defmodule FamilyHubWeb.BilderLive do
     </div>
 
     <section class="neu">
-      <form id="bildwechsel" class="zeile" phx-change="einstellen" phx-submit="einstellen">
+      <form id="bildwechsel" class="zeile" phx-change="einstellen" phx-auto-recover="ignore" phx-submit="einstellen">
         <label>
           Wechsel
           <select name="wechsel"><option :for={{t, w} <- Bilder.wechsel()} value={w} selected={w == @e["wechsel"]}>{t}</option></select>
@@ -123,7 +123,7 @@ defmodule FamilyHubWeb.BilderLive do
             <a href={@nachweis[b.schluessel]["quelle"]} target="_blank" rel="noreferrer">{n}</a>, {@nachweis[b.schluessel]["lizenz"]}
           </small>
         </figcaption>
-        <form id={"bildform-#{b.id}"} class="reihe" phx-change="bild">
+        <form id={"bildform-#{b.id}"} class="reihe" phx-change="bild" phx-auto-recover="ignore">
           <input type="hidden" name="_id" value={b.id} />
           <select name="zeit" class="weit" aria-label="Tageszeit"><option :for={z <- Bilder.zeiten()} selected={z == b.zeit}>{z}</option></select>
           <input type="checkbox" class="schalter" name="an" value="true" checked={b.an} aria-label={"#{b.name} verwenden"} />
