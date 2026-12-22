@@ -108,7 +108,8 @@ defmodule FamilyHubWeb.QuellenLive do
       meldungen: Quellen.liste("meldungen"),
       wetter: Quellen.liste("wetter"),
       wlan: Quellen.liste("wlan"),
-      worte: Quellen.stichworte()
+      worte: Quellen.stichworte(),
+      ha: System.unique_integer()
     )
   end
 
@@ -256,6 +257,8 @@ defmodule FamilyHubWeb.QuellenLive do
         Wetterdaten von <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo.com</a> (CC BY 4.0). Dorthin gehen nur die Koordinaten des Ortes.
       </p>
     </section>
+
+    <.live_component module={FamilyHubWeb.HomeAssistantTeil} id="ha" stand={@ha} />
 
     <section class="neu">
       <h2>Gäste-WLAN</h2>

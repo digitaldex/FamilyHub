@@ -32,6 +32,7 @@ defmodule FamilyHubWeb.BildschirmLive do
     end
   end
 
+  def handle_info({:werte, w}, socket), do: {:noreply, push_event(socket, "werte", w)}
   def handle_info(:entfernt, socket), do: {:noreply, redirect(socket, to: "/")}
   def handle_info(_, socket), do: {:noreply, socket}
 

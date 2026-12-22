@@ -325,6 +325,10 @@ class Verbindung:
                 if m.get("typ") == "stand":
                     self.uebernehmen(m["stand"])
                     antwort = time.monotonic()
+                elif m.get("typ") == "werte" and self.lage.stand:
+                    # Messwerte kommen oft: nur weitergeben, nicht auf die SD-Karte schreiben
+                    s = self.lage.stand
+                    self.lage.setzen(stand={**s, "daten": {**s["daten"], "werte": m["werte"]}}, zuletzt=int(time.time()))
                 else:
                     self.lage.zuletzt = int(time.time())
 

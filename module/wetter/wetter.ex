@@ -21,7 +21,8 @@ defmodule FamilyHub.Modul.Wetter do
       %{name: :gefuehlt, titel: "Gefühlte Temperatur", typ: :ja_nein, standard: true},
       %{name: :ort, titel: "Ort anzeigen", typ: :ja_nein, standard: false},
       %{name: :tage, titel: "Vorhersagetage", typ: :zahl, min: 0, max: 7, standard: 5},
-      %{name: :regen, titel: "Regenwahrscheinlichkeit", typ: :ja_nein, standard: true}
+      %{name: :regen, titel: "Regenwahrscheinlichkeit", typ: :ja_nein, standard: true},
+      %{name: :fuehler, titel: "Aktuelle Temperatur von", typ: :messwert, leer: "Wetterdienst", standard: nil}
     ]
   end
 

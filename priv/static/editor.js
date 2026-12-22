@@ -44,6 +44,7 @@ export const Editor = {
     addEventListener("beforeunload", this.warnung);
     this.groesse = new ResizeObserver(() => this.passen());
     this.groesse.observe(this.platz);
+    this.handleEvent("werte", (w) => { this.S.daten.werte = w; sofort(this.buehne, { ...this.S, module: this.L().module }, "/anzeige/"); });
     this.handleEvent("daten", ({ daten }) => { this.S.daten = daten; this.buehneZeichnen(); });
     laden(this.S, "/anzeige/", this.S.katalog.map((k) => k.schluessel)).then(() => this.alles());
   },
@@ -326,17 +327,23 @@ export const Editor = {
         t.value = wert;
         return h("label", {}, f.titel, t);
       }
+      case "messwert":
+        return h("label", {}, f.titel, h("select", { onchange: (e) => { nimm(e.target.value ? +e.target.value : null); fertig(); } },
+          h("option", { value: "", selected: wert == null }, f.leer || "–"),
+          ...this.S.werteliste.map((x) => h("option", { value: x.id, selected: x.id === wert }, x.name))));
+      case "messwerte":
       case "kalender": {
-        const alle = this.S.kalender.map((x) => x.id);
-        return h("div", { class: "stapel" }, f.titel, ...(alle.length ? this.S.kalender.map((x) => h("label", { class: "q" },
-          h("span", {}, h("span", { style: `color:${x.farbe}` }, "● "), x.name),
+        const quelle = f.typ === "kalender" ? this.S.kalender : this.S.werteliste;
+        const alle = quelle.map((x) => x.id);
+        return h("div", { class: "stapel" }, f.titel, ...(alle.length ? quelle.map((x) => h("label", { class: "q" },
+          h("span", {}, x.farbe && h("span", { style: `color:${x.farbe}` }, "● "), x.name),
           h("input", { type: "checkbox", class: "schalter", checked: !wert || wert.includes(x.id), onchange: (e) => {
             const an = new Set(wert || alle);
             e.target.checked ? an.add(x.id) : an.delete(x.id);
             wert = alle.every((i) => an.has(i)) ? null : [...an];
             nimm(wert);
             fertig();
-          } }))) : [h("small", {}, "Noch kein Kalender angelegt, siehe Quellen.")]));
+          } }))) : [h("small", {}, f.typ === "kalender" ? "Noch kein Kalender angelegt, siehe Quellen." : "Noch keine Werte angelegt, siehe Quellen, Home Assistant.")]));
       }
     }
     return h("p", {}, `Unbekannter Feldtyp ${f.typ}`);

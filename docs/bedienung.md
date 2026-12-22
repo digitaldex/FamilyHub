@@ -19,6 +19,15 @@ Eine Quelle legst du einmal an und nutzt sie in beliebig vielen Modulen. Beim Hi
 
 Kalender werden alle 15, Nachrichten alle 10 und das Wetter alle 20 Minuten abgerufen. Klappt ein Abruf nicht, bleiben die alten Daten stehen und der Grund erscheint hier.
 
+### Home Assistant
+
+1. In Home Assistant auf das eigene Profil gehen, Reiter „Sicherheit“, dort unter „Langlebige Zugriffstoken“ einen Schlüssel erstellen. Am besten für einen **eigenen Benutzer ohne Administratorrechte**: Home Assistant kennt keine reinen Leseschlüssel, FamilyHub liest aber nur.
+2. Unter „Quellen“ Adresse (z. B. `http://homeassistant.local:8123`) und Schlüssel eintragen.
+3. Nach Werten suchen und sie anklicken. Name, Symbol, Nachkommastellen und eine Farbe ab einem Grenzwert lassen sich je Wert einstellen.
+4. Im Editor das Modul **Messwerte** einfügen. Im Modul **Wetter** kann „Aktuelle Temperatur von“ statt des Wetterdienstes ein eigener Fühler sein.
+
+Abgefragt werden nur die gewählten Werte, alle 10 Sekunden. Kommt 5 Minuten nichts Neues, erscheint ein Strich statt eines veralteten Werts, und das Wettermodul nimmt wieder den Wetterdienst.
+
 **Symbole nach Stichwort:** Kommt ein Wort wie „Abfall“ im Titel eines Termins vor, steht das passende Symbol davor.
 
 ## Editor
@@ -58,4 +67,4 @@ Bilder wechseln im gewählten Abstand, auf Wunsch passend zur Tageszeit (Morgen 
 
 ## Sicherung
 
-Unter „Einstellungen“ lädst du alles in einer Datei herunter: Layouts, Quellen samt Links und Passwörtern, Displays, MQTT und eigene Fotos. Sie ist mit einem Passwort verschlüsselt, das du dabei wählst. **Ohne dieses Passwort ist die Datei wertlos.** Beim Einspielen wird alles ersetzt, nur dein Zugang bleibt.
+Unter „Einstellungen“ lädst du alles in einer Datei herunter: Layouts, Quellen samt Links und Passwörtern, Displays, MQTT, Home Assistant und eigene Fotos. Sie ist mit einem Passwort verschlüsselt, das du dabei wählst. **Ohne dieses Passwort ist die Datei wertlos.** Beim Einspielen wird alles ersetzt, nur dein Zugang bleibt.

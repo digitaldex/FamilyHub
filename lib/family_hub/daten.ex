@@ -20,7 +20,16 @@ defmodule FamilyHub.Daten do
 
   @doc "Alle Arten, die diese Module brauchen"
   def fuer(module) do
-    module |> Enum.map(&Modul.hole(&1["modul"]).datenbedarf()) |> sammeln()
+    arten = Enum.map(module, &Modul.hole(&1["modul"]).datenbedarf())
+    sammeln(if braucht_werte?(module), do: [:werte | arten], else: arten)
+  end
+
+  @doc "Zeigt eins dieser Module Messwerte aus Home Assistant?"
+  def braucht_werte?(module) do
+    Enum.any?(module, fn m ->
+      modul = Modul.hole(m["modul"])
+      not m["zu"] and (modul.datenbedarf() == :werte or Enum.any?(Modul.messwertfelder(modul), &(m["einstellungen"][&1] != nil)))
+    end)
   end
 
   @doc "Für den Editor: echte Daten, sonst die Beispiele der Module"

@@ -27,6 +27,7 @@ defmodule FamilyHub.Application do
       FamilyHub.Takt,
       {Task.Supervisor, name: FamilyHub.Aufgaben},
       FamilyHub.Abruf,
+      FamilyHub.HomeAssistant,
       FamilyHubWeb.Endpoint
     ]
 

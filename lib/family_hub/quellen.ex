@@ -166,8 +166,8 @@ defmodule FamilyHub.Quellen do
     end
   end
 
-  @doc "Lädt eine Adresse. Fehlertexte enthalten nie den Link."
-  def laden(adresse) do
+  @doc "Holt eine Adresse: `{:ok, Status, Text}` oder `{:error, Grund}`. Status 413 heißt: zu groß."
+  def anfragen(adresse, mehr \\ []) do
     sammeln = fn {:data, teil}, {anfrage, antwort} ->
       antwort = update_in(antwort.body, &(&1 <> teil))
       if byte_size(antwort.body) > @groesste, do: {:halt, {anfrage, %{antwort | status: 413}}}, else: {:cont, {anfrage, antwort}}
@@ -175,17 +175,28 @@ defmodule FamilyHub.Quellen do
 
     optionen =
       [url: adresse, into: sammeln, retry: false, decode_body: false, max_redirects: 5, connect_options: [timeout: 10_000], receive_timeout: 20_000,
-       headers: [user_agent: "FamilyHub", accept: "*/*"]] ++ Application.get_env(:family_hub, :abruf, [])
+       headers: [user_agent: "FamilyHub", accept: "*/*"]]
+      |> Keyword.merge(mehr)
+      |> Keyword.merge(Application.get_env(:family_hub, :abruf, []))
 
     case Req.get(optionen) do
-      {:ok, %{status: 200, body: b}} -> {:ok, b}
-      {:ok, %{status: s}} when s in [404, 410] -> {:error, "Link ungültig: Der Anbieter kennt ihn nicht (#{s})."}
-      {:ok, %{status: s}} when s in [401, 403] -> {:error, "Der Anbieter verweigert den Zugriff (#{s}). Ist der Kalender noch freigegeben?"}
-      {:ok, %{status: 429}} -> {:error, "Zu viele Anfragen, der Anbieter bremst. Es wird später erneut versucht."}
-      {:ok, %{status: 413}} -> {:error, "Die Datei ist zu groß."}
-      {:ok, %{status: s}} -> {:error, "Der Anbieter meldet einen Fehler (#{s})."}
-      {:error, %{reason: :nxdomain}} -> {:error, "Diese Adresse gibt es nicht. Tippfehler, oder kein Internet?"}
-      {:error, %{reason: :timeout}} -> {:error, "Der Anbieter antwortet nicht."}
+      {:ok, %{status: s, body: b}} -> {:ok, s, b}
+      {:error, %{reason: g}} -> {:error, g}
+      {:error, _} -> {:error, :unbekannt}
+    end
+  end
+
+  @doc "Lädt eine Adresse. Fehlertexte enthalten nie den Link."
+  def laden(adresse) do
+    case anfragen(adresse) do
+      {:ok, 200, b} -> {:ok, b}
+      {:ok, s, _} when s in [404, 410] -> {:error, "Link ungültig: Der Anbieter kennt ihn nicht (#{s})."}
+      {:ok, s, _} when s in [401, 403] -> {:error, "Der Anbieter verweigert den Zugriff (#{s}). Ist der Kalender noch freigegeben?"}
+      {:ok, 429, _} -> {:error, "Zu viele Anfragen, der Anbieter bremst. Es wird später erneut versucht."}
+      {:ok, 413, _} -> {:error, "Die Datei ist zu groß."}
+      {:ok, s, _} -> {:error, "Der Anbieter meldet einen Fehler (#{s})."}
+      {:error, :nxdomain} -> {:error, "Diese Adresse gibt es nicht. Tippfehler, oder kein Internet?"}
+      {:error, :timeout} -> {:error, "Der Anbieter antwortet nicht."}
       {:error, _} -> {:error, "Keine Verbindung zum Anbieter."}
     end
   end

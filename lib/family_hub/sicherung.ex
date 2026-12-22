@@ -6,7 +6,7 @@ defmodule FamilyHub.Sicherung do
   einspielen.
   """
   import Ecto.Query
-  alias FamilyHub.{Bilder, Displays, Layout, Mqtt, Quellen, Repo, Schalter, Tresor, Zugang}
+  alias FamilyHub.{Bilder, Displays, HomeAssistant, Layout, Mqtt, Quellen, Repo, Schalter, Tresor, Zugang}
 
   @kennung "FamilyHub-Sicherung"
   @fassung 1
@@ -22,8 +22,9 @@ defmodule FamilyHub.Sicherung do
 
   def erstellen(passwort) do
     daten = %{
-      einstellungen: Repo.all(from e in Zugang.Einstellung, where: e.name != "mqtt", select: {e.name, e.wert}) |> Map.new(),
+      einstellungen: Repo.all(from e in Zugang.Einstellung, where: e.name not in ["mqtt", "homeassistant"], select: {e.name, e.wert}) |> Map.new(),
       mqtt: Mqtt.sichern(),
+      homeassistant: HomeAssistant.fuer_sicherung(),
       displays: tabelle(:displays, fn d -> %{d | schluessel_hash: Base.encode64(d.schluessel_hash)} end),
       layouts: tabelle(:layouts),
       quellen: tabelle(:quellen, fn q -> %{q | geheim: klar(q.geheim)} end),
@@ -66,6 +67,8 @@ defmodule FamilyHub.Sicherung do
         Repo.delete_all(Zugang.Einstellung)
         for {n, w} <- d["einstellungen"], do: Zugang.setzen(n, w)
         Mqtt.zurueckholen(d["mqtt"])
+        # fehlt in Sicherungen vor Version 1.1
+        HomeAssistant.zurueckholen(d["homeassistant"])
         zurueck(:displays, d["displays"], &Map.update!(&1, :schluessel_hash, fn h -> Base.decode64!(h) end))
         zurueck(:layouts, d["layouts"], &Map.update!(&1, :module, fn m -> Layout.bereinigen(m) end))
         zurueck(:quellen, d["quellen"], &Map.update!(&1, :geheim, fn g -> g && Tresor.zu(g) end))
@@ -77,6 +80,7 @@ defmodule FamilyHub.Sicherung do
           for {k, b64} <- d["fotos"], do: Bilder.original_ablegen(k, Base.decode64!(b64))
           Bilder.mitgelieferte_eintragen()
           Quellen.alles_zusammenstellen()
+          HomeAssistant.neu_lesen()
           Mqtt.neu_verbinden()
           Schalter.pruefen()
           Displays.alle_neu_zeichnen()

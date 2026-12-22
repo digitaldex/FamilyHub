@@ -1,7 +1,7 @@
 # Aufbau und Technik
 
 ```
- Kalender / Feeds / Wetter              MQTT-Broker
+ Kalender / Feeds / Wetter / Home Assistant   MQTT-Broker
             |                                |
      +------v--------------------------------v------+
      |  Container (Elixir, Phoenix LiveView, SQLite)|
@@ -40,7 +40,7 @@
 | `GET /anzeige/<name>` | Dateien der Anzeige: Programmcode, Schriften, Hintergründe |
 | `GET /gesund` | `{"ok": true, "version": "…"}` für die Überwachung |
 
-Der Server schickt bei jeder Änderung `{"typ":"stand","stand":{…}}`, darin alle Dateien mit Prüfsumme. Das Gerät schickt alle 30 Sekunden `{"typ":"lebenszeichen","werte":{…}}`.
+Der Server schickt bei jeder Änderung `{"typ":"stand","stand":{…}}`, darin alle Dateien mit Prüfsumme. Messwerte ändern sich oft und kommen einzeln als `{"typ":"werte","werte":{…}}`; das Gerät schreibt sie nicht auf die SD-Karte. Das Gerät schickt alle 30 Sekunden `{"typ":"lebenszeichen","werte":{…}}`.
 
 ## Sicherheit
 

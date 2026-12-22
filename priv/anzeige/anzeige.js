@@ -75,6 +75,7 @@ export function sofort(buehne, stand, basis) {
         einstellungen: m.einstellungen, daten: stand.daten[stand.bedarf[m.modul]] ?? null,
         sprache: stand.sprache, zeitzone: stand.zeitzone,
       };
+      if (stand.messwerte?.includes(m.modul)) zustand.werte = stand.daten.werte ?? null;
       const text = JSON.stringify(zustand);
       if (e.kdZustand !== text) {
         e.kdZustand = text;

@@ -75,6 +75,7 @@ label.q{display:flex;align-items:center;justify-content:space-between;gap:12px;m
 .quelle{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--linie);padding-top:12px}.quelle>form.reihe{flex:1 1 280px;flex-wrap:nowrap}.ganz{flex:1 0 100%}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px}.gal figure{margin:0;display:grid;gap:8px;align-content:start}
 .gal img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;display:block;background:var(--feld)}.gal .off img{opacity:.35}.gal small{display:block}.gal small a{color:inherit}
+.treffer{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between;text-align:left;padding:8px 12px}
 .felder{display:contents}
 .fehlertext{color:var(--rot);font-weight:600}
 .marke{display:inline-flex;align-items:center;gap:4px;background:var(--bg);border:1px solid var(--linie);border-radius:8px;padding-left:12px}.marke button{border:0;background:none;padding:0 12px}

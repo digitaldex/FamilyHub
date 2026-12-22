@@ -7,12 +7,12 @@ defmodule FamilyHub.Modul.WetterTest do
 
   test "Standardwerte gelten ohne Angaben" do
     assert Modul.einstellungen(Wetter, %{}) ==
-             %{"jetzt" => true, "gefuehlt" => true, "ort" => false, "tage" => 5, "regen" => true}
+             %{"jetzt" => true, "gefuehlt" => true, "ort" => false, "tage" => 5, "regen" => true, "fuehler" => nil}
   end
 
   test "ungültige und unbekannte Angaben werden verworfen" do
     assert Modul.einstellungen(Wetter, %{"tage" => 8, "jetzt" => "ja", "ort" => true, "x" => 1}) ==
-             %{"jetzt" => true, "gefuehlt" => true, "ort" => true, "tage" => 5, "regen" => true}
+             %{"jetzt" => true, "gefuehlt" => true, "ort" => true, "tage" => 5, "regen" => true, "fuehler" => nil}
 
     assert Modul.einstellungen(Wetter, %{"tage" => 0})["tage"] == 0
   end

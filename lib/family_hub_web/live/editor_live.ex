@@ -21,6 +21,7 @@ defmodule FamilyHubWeb.EditorLive do
   @impl true
   # neue Termine, Meldungen usw. sofort auch im Editor zeigen
   def handle_info(:daten, socket), do: {:noreply, push_event(socket, "daten", %{daten: Daten.mit_beispielen()})}
+  def handle_info({:werte, w}, socket), do: {:noreply, push_event(socket, "werte", w)}
   def handle_info(_, socket), do: {:noreply, socket}
 
   defp start do
@@ -28,6 +29,8 @@ defmodule FamilyHubWeb.EditorLive do
     |> Map.merge(Displays.hintergrund())
     |> Map.merge(%{
       bedarf: Displays.bedarf(),
+      messwerte: Displays.messwerte(),
+      werteliste: for(w <- FamilyHub.HomeAssistant.werte(), do: %{id: w["id"], name: w["name"]}),
       daten: Daten.mit_beispielen(),
       katalog: Modul.katalog(),
       stil: Layout.standard_stil(),

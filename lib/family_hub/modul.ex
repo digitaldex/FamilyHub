@@ -11,7 +11,8 @@ defmodule FamilyHub.Modul do
 
   Einstellungen sind Felder `%{name:, titel:, typ:, standard:}`. Typen: `:ja_nein`,
   `:zahl` (mit `min`, `max`), `:auswahl` (mit `werte`), `:text` und `:absatz` (mit `max`),
-  `:kalender` (Liste von Nummern, `nil` = alle). Mit `wenn: %{feld: wert}` erscheint ein Feld im
+  `:kalender` und `:messwerte` (Liste von Nummern, `nil` = alle), `:messwert` (eine Nummer oder
+  `nil`, Text dafür in `leer`). Module mit `:messwert` bekommen zusätzlich `werte`. Mit `wenn: %{feld: wert}` erscheint ein Feld im
   Editor nur, wenn ein anderes diesen Wert hat.
   """
   @callback steckbrief() :: map
@@ -25,7 +26,8 @@ defmodule FamilyHub.Modul do
     FamilyHub.Modul.Wetter,
     FamilyHub.Modul.Nachrichten,
     FamilyHub.Modul.Wlan,
-    FamilyHub.Modul.Text
+    FamilyHub.Modul.Text,
+    FamilyHub.Modul.Werte
   ]
 
   defmacro __using__(_) do
@@ -54,6 +56,9 @@ defmodule FamilyHub.Modul do
     end)
   end
 
+  @doc "Namen der Felder, in denen ein Modul einen einzelnen Messwert auswählt"
+  def messwertfelder(modul), do: for(%{typ: :messwert, name: n} <- modul.einstellungen(), do: Atom.to_string(n))
+
   @doc "Beschreibung aller Module für den Editor. Er kennt kein Modul beim Namen."
   def katalog do
     for m <- @module do
@@ -75,5 +80,6 @@ defmodule FamilyHub.Modul do
   defp gueltig?(%{typ: :zahl} = f, w), do: is_integer(w) and w >= f.min and w <= f.max
   defp gueltig?(%{typ: :auswahl} = f, w), do: w in f.werte
   defp gueltig?(%{typ: t} = f, w) when t in [:text, :absatz], do: is_binary(w) and String.length(w) <= f.max
-  defp gueltig?(%{typ: :kalender}, w), do: is_list(w) and Enum.all?(w, &is_integer/1)
+  defp gueltig?(%{typ: :messwert}, w), do: is_integer(w)
+  defp gueltig?(%{typ: t}, w) when t in [:kalender, :messwerte], do: is_list(w) and Enum.all?(w, &is_integer/1)
 end

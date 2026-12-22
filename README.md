@@ -13,9 +13,10 @@ Ein digitaler Wandkalender für die Familie, den du selbst betreibst: Termine, W
 
 ## Was es kann
 
-- **Module frei anordnen:** Uhr, Kalender (Liste, Woche, Monat), Wetter, Nachrichten, Gäste-WLAN und Text, per Maus auf einem feinen Raster. Speichern wirkt sofort auf dem Display.
+- **Module frei anordnen:** Uhr, Kalender (Liste, Woche, Monat), Wetter, Nachrichten, Messwerte, Gäste-WLAN und Text, per Maus auf einem feinen Raster. Speichern wirkt sofort auf dem Display.
 - **Kalender aus iCloud, Google und jedem ICS-Link**, mit Serienterminen, Ausnahmen und Zeitumstellung. Nur anzeigen, geändert wird weiter in der eigenen Kalender-App.
 - **Mehrere Layouts mit Zeitfenster**, zum Beispiel ein eigenes für den Morgen.
+- **Messwerte aus Home Assistant** als kleine Pillen, zum Beispiel Stromverbrauch oder die echte Außentemperatur, auch im Wettermodul.
 - **Hintergründe wechseln über den Tag**, eigene Fotos werden zugeschnitten und farblich angeglichen.
 - **Bildschirm schalten per MQTT**, etwa mit einem Bewegungsmelder über Home Assistant. Am Raspberry Pi schaltet FamilyHub den Fernseher per CEC über das HDMI-Kabel. Dazu Verzögerung und Nachtruhe.
 - **Läuft weiter, wenn etwas ausfällt:** Ohne Server oder Internet bleibt der letzte Stand sichtbar, die Uhr geht weiter.
@@ -46,7 +47,7 @@ Danach `http://<adresse-des-servers>:8090` öffnen und den Zugang anlegen. **Mac
 
 ## Datenschutz
 
-FamilyHub ruft nur ab, was du einträgst: deine Kalender-Links und Feeds sowie, falls eingerichtet, das Wetter bei [Open-Meteo](https://open-meteo.com/). Dorthin gehen nur die Koordinaten des Ortes und bei der Suche der Ortsname. Es gibt keine Statistik und keinen Kontakt zum Entwickler. Links und Passwörter liegen verschlüsselt in der Datenbank.
+FamilyHub ruft nur ab, was du einträgst: deine Kalender-Links und Feeds, dein Home Assistant sowie, falls eingerichtet, das Wetter bei [Open-Meteo](https://open-meteo.com/). Dorthin gehen nur die Koordinaten des Ortes und bei der Suche der Ortsname. Es gibt keine Statistik und keinen Kontakt zum Entwickler. Links und Passwörter liegen verschlüsselt in der Datenbank.
 
 ## Lizenz
 

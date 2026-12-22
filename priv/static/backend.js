@@ -36,6 +36,12 @@ const Bildschirm = {
     addEventListener("pointermove", this.regung);
     this.leiste.querySelector("button").onclick = () =>
       document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    // Messwerte kommen einzeln, ohne den ganzen Stand
+    this.handleEvent("werte", (w) => {
+      if (!this.stand) return;
+      this.stand.daten.werte = w;
+      zeichnen(this.buehne, this.stand, "/anzeige/");
+    });
     this.passen();
     this.regung();
     this.updated();
@@ -48,6 +54,7 @@ const Bildschirm = {
     if (this.alt && programm(JSON.parse(this.alt)) !== programm(neu)) return location.reload();
     this.alt = this.el.dataset.stand;
     // „Bildschirm aus“ ist im Browser ein schwarzes Bild
+    this.stand = neu;
     this.buehne.hidden = neu.schirm === false;
     zeichnen(this.buehne, neu, "/anzeige/");
   },

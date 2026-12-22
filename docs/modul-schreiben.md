@@ -66,7 +66,8 @@ Damit es sich auch ohne neuen Zustand aktualisiert, fehlt noch ein Zeitgeber, si
 | `:zahl` | `min`, `max` | Schieberegler |
 | `:auswahl` | `werte` (Liste von Texten) | Auswahlliste |
 | `:text`, `:absatz` | `max` | Eingabefeld |
-| `:kalender` | | Auswahl der Kalender, `nil` = alle |
+| `:kalender`, `:messwerte` | | Auswahl der Kalender bzw. Messwerte, `nil` = alle |
+| `:messwert` | `leer` (Text für keinen) | ein Messwert. Das Modul bekommt dann zusätzlich `werte` |
 
 Mit `wenn: %{ansicht: "Liste"}` erscheint ein Feld nur, wenn ein anderes diesen Wert hat. Ungültige Werte ersetzt der Server durch den Standard.
 
@@ -80,6 +81,7 @@ Mit `wenn: %{ansicht: "Liste"}` erscheint ein Feld nur, wenn ein anderes diesen 
 | `:wetter` | aktuell und 7 Tage | `module/wetter` |
 | `:meldungen` | Meldungen aller Feeds, neueste zuerst | `module/nachrichten` |
 | `:wlan` | Name und QR-Code | `module/wlan` |
+| `:werte` | Messwerte aus Home Assistant mit Uhrzeit | `module/werte` |
 
 Eine neue Art entsteht in `lib/family_hub/quellen.ex`.
 

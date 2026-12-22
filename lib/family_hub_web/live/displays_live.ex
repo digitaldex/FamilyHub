@@ -14,6 +14,7 @@ defmodule FamilyHubWeb.DisplaysLive do
   end
 
   @impl true
+  def handle_info({:werte, _}, socket), do: {:noreply, socket}
   def handle_info(_, socket), do: {:noreply, laden(socket)}
 
   @impl true

@@ -82,6 +82,8 @@ defmodule FamilyHubWeb.GeraetSocket do
 
   @impl true
   def handle_info(:neu, id), do: senden(id)
+  # nur die Messwerte, nicht der ganze Bildschirm
+  def handle_info({:werte, w}, id), do: {:push, {:text, Jason.encode!(%{typ: "werte", werte: w})}, id}
   def handle_info(:entfernt, id), do: {:stop, :normal, {4401, "entfernt"}, id}
   def handle_info(_, id), do: {:ok, id}
 

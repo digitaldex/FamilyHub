@@ -146,6 +146,7 @@ defmodule FamilyHub.Displays do
       cec: d.schaltart == "cec",
       module: module,
       bedarf: bedarf(),
+      messwerte: messwerte(),
       daten: Daten.fuer(module)
     })
   end
@@ -162,6 +163,9 @@ defmodule FamilyHub.Displays do
       dateien: if(summe, do: Map.put(dateien, bild, summe), else: dateien)
     }
   end
+
+  @doc "Module, die zusätzlich zu ihren Daten Messwerte bekommen"
+  def messwerte, do: for(m <- FamilyHub.Modul.alle(), FamilyHub.Modul.messwertfelder(m) != [], do: m.steckbrief().schluessel)
 
   @doc "Modul => Art der Daten, die es bekommt"
   def bedarf, do: for(m <- FamilyHub.Modul.alle(), a = m.datenbedarf(), into: %{}, do: {m.steckbrief().schluessel, a})

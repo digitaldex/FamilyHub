@@ -35,6 +35,7 @@ class KdWetter extends HTMLElement {
   #z = {};
   #takt = null;
   #heute = "";
+  #gemessen = null;
   #wurzel = null;
 
   constructor() {
@@ -70,11 +71,19 @@ class KdWetter extends HTMLElement {
     clearTimeout(this.#takt);
   }
 
-  // einmal je Minute: nur bei Tageswechsel neu zeichnen
+  // eigener Fühler statt Wetterdienst; veraltet (5 Minuten) oder ohne Wert gilt wieder der Dienst
+  #messwert() {
+    const n = this.#z.einstellungen?.fuehler, w = this.#z.werte;
+    if (!Number.isInteger(n) || !Array.isArray(w?.werte) || !(Date.now() - Date.parse(w.zeit) < 300000)) return null;
+    const x = w.werte.find((v) => v?.id === n)?.wert;
+    return Number.isFinite(x) ? x : null;
+  }
+
+  // einmal je Minute: nur bei Tageswechsel oder veraltetem Fühler neu zeichnen
   #minute = () => {
     clearTimeout(this.#takt);
     try {
-      if (this.#heuteText() !== this.#heute) this.#zeichnen();
+      if (this.#heuteText() !== this.#heute || this.#messwert() !== this.#gemessen) this.#zeichnen();
     } catch (f) {
       console.error("kd-wetter", f);
     }
@@ -109,6 +118,7 @@ class KdWetter extends HTMLElement {
     const e = this.#z.einstellungen && typeof this.#z.einstellungen === "object" ? this.#z.einstellungen : {};
     const d = this.#z.daten && typeof this.#z.daten === "object" ? this.#z.daten : null;
     this.#heute = this.#heuteText();
+    this.#gemessen = this.#messwert();
     if (!d) {
       w.append(el("div", "h", en ? "No weather source set up yet" : "Noch keine Wetterquelle eingerichtet"));
       return;
@@ -118,7 +128,7 @@ class KdWetter extends HTMLElement {
     const mitJetzt = e.jetzt !== false && j, mitGef = e.gefuehlt !== false && j && Number.isFinite(j.gefuehlt);
     if (mitJetzt) {
       const z = el("div", "wj");
-      z.append(el("span", null, grad(j.grad)), symbol(j.bild));
+      z.append(el("span", null, grad(this.#gemessen ?? j.grad)), symbol(j.bild));
       w.append(z);
     }
     if (mitGef) {
