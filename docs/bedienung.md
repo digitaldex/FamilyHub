@@ -26,7 +26,7 @@ Kalender werden alle 15, Nachrichten alle 10 und das Wetter alle 20 Minuten abge
 3. Nach Werten suchen und sie anklicken. Name, Symbol, Nachkommastellen und eine Farbe ab einem Grenzwert lassen sich je Wert einstellen.
 4. Im Editor das Modul **Messwerte** einfügen. Im Modul **Wetter** kann „Aktuelle Temperatur von“ statt des Wetterdienstes ein eigener Fühler sein.
 
-Abgefragt werden nur die gewählten Werte, alle 10 Sekunden. Kommt 5 Minuten nichts Neues, erscheint ein Strich statt eines veralteten Werts, und das Wettermodul nimmt wieder den Wetterdienst.
+Abgefragt werden nur die gewählten Werte, alle 10 Sekunden. Kurze Aussetzer eines Sensors überbrückt FamilyHub bis zu 2 Minuten mit dem letzten Wert. Kommt 5 Minuten nichts Neues, erscheint ein Strich statt eines veralteten Werts, und das Wettermodul nimmt wieder den Wetterdienst.
 
 **Symbole nach Stichwort:** Kommt ein Wort wie „Abfall“ im Titel eines Termins vor, steht das passende Symbol davor.
 

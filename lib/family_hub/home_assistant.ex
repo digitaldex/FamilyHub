@@ -13,6 +13,8 @@ defmodule FamilyHub.HomeAssistant do
   # auch ohne Änderung melden, dass die Werte noch aktuell sind
   @spaetestens 60
   @hoechstens 20
+  # so lange (Sekunden) überbrückt der letzte Wert einen Aussetzer eines einzelnen Sensors
+  @bruecke 120
   @symbole ~w(Ohne Blitz Sonne Batterie Thermometer Tropfen Haus Flamme Auto)
 
   def symbole, do: @symbole
@@ -160,7 +162,7 @@ defmodule FamilyHub.HomeAssistant do
   @impl true
   def init(_) do
     if Application.get_env(:family_hub, :abrufen, true), do: send(self(), :takt)
-    {:ok, %{gesendet: 0}}
+    {:ok, %{gesendet: 0, letzte: %{}}}
   end
 
   @impl true
@@ -199,7 +201,8 @@ defmodule FamilyHub.HomeAssistant do
         |> case do
           {:ok, werte} ->
             melden(:verbunden)
-            verteilen(Enum.reverse(werte), s, geaendert)
+            {werte, letzte} = werte |> Enum.reverse() |> ueberbruecken(s.letzte)
+            verteilen(werte, %{s | letzte: letzte}, geaendert)
 
           {:error, t} ->
             melden({:fehler, t})
@@ -225,6 +228,19 @@ defmodule FamilyHub.HomeAssistant do
       fehler ->
         fehler
     end
+  end
+
+  # Meldet ein Sensor kurz „nicht verfügbar“, bleibt der letzte Wert stehen, statt dass die Pille flackert
+  defp ueberbruecken(werte, letzte) do
+    jetzt = System.monotonic_time(:second)
+
+    Enum.map_reduce(werte, %{}, fn w, neu ->
+      case {w.wert, letzte[w.id]} do
+        {nil, {wert, einheit, zeit}} when jetzt - zeit < @bruecke -> {%{w | wert: wert, einheit: einheit}, Map.put(neu, w.id, {wert, einheit, zeit})}
+        {nil, _} -> {w, neu}
+        {wert, _} -> {w, Map.put(neu, w.id, {wert, w.einheit, jetzt})}
+      end
+    end)
   end
 
   defp wert(z) when z in ["unavailable", "unknown", nil], do: nil

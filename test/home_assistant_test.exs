@@ -92,6 +92,10 @@ defmodule FamilyHub.HomeAssistantTest do
     assert [%{wert: 432.4}, %{wert: nil}, %{wert: "on"}] = Daten.hole(:werte).werte
     ha(Map.put(@haus, "sensor.haus_leistung", {"unavailable", "W", "x"}))
     lesen()
+    # kurzer Aussetzer: Der letzte Wert bleibt stehen, erst nach zwei Minuten verschwindet er
+    assert [%{wert: 432.4, einheit: "W"} | _] = Daten.hole(:werte).werte
+    :sys.replace_state(HomeAssistant, fn s -> %{s | letzte: Map.new(s.letzte, fn {id, {w, e, z}} -> {id, {w, e, z - 121}} end)} end)
+    lesen()
     assert [%{wert: nil} | _] = Daten.hole(:werte).werte
     alt = Daten.hole(:werte)
     Req.Test.stub(Quellen, &Req.Test.transport_error(&1, :econnrefused))
