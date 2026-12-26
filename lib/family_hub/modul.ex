@@ -11,7 +11,7 @@ defmodule FamilyHub.Modul do
 
   Einstellungen sind Felder `%{name:, titel:, typ:, standard:}`. Typen: `:ja_nein`,
   `:zahl` (mit `min`, `max`, dazu `schritt` und `einheit` für den Regler), `:auswahl` (mit `werte`), `:text` und `:absatz` (mit `max`),
-  `:kalender` und `:messwerte` (Liste von Nummern, `nil` = alle), `:messwert` (eine Nummer oder
+  `:kalender`, `:messwerte` und `:zustaende` (Liste von Nummern, `nil` = alle), `:messwert` (eine Nummer oder
   `nil`, Text dafür in `leer`). Module mit `:messwert` bekommen zusätzlich `werte`. Mit `wenn: %{feld: wert}` erscheint ein Feld im
   Editor nur, wenn ein anderes diesen Wert hat.
   """
@@ -27,7 +27,8 @@ defmodule FamilyHub.Modul do
     FamilyHub.Modul.Nachrichten,
     FamilyHub.Modul.Wlan,
     FamilyHub.Modul.Text,
-    FamilyHub.Modul.Werte
+    FamilyHub.Modul.Werte,
+    FamilyHub.Modul.Status
   ]
 
   defmacro __using__(_) do
@@ -51,7 +52,7 @@ defmodule FamilyHub.Modul do
   def einstellungen(modul, werte) do
     Map.new(modul.einstellungen(), fn feld ->
       name = Atom.to_string(feld.name)
-      wert = Map.get(werte, name)
+      wert = Map.get(werte, name, feld.standard)
       {name, if(gueltig?(feld, wert), do: wert, else: feld.standard)}
     end)
   end
@@ -81,5 +82,7 @@ defmodule FamilyHub.Modul do
   defp gueltig?(%{typ: :auswahl} = f, w), do: w in f.werte
   defp gueltig?(%{typ: t} = f, w) when t in [:text, :absatz], do: is_binary(w) and String.length(w) <= f.max
   defp gueltig?(%{typ: :messwert}, w), do: is_integer(w)
-  defp gueltig?(%{typ: t}, w) when t in [:kalender, :messwerte], do: is_list(w) and Enum.all?(w, &is_integer/1)
+  # nil = alle, auch wenn der Standard etwas anderes ist
+  defp gueltig?(%{typ: t}, nil) when t in [:kalender, :messwerte, :zustaende], do: true
+  defp gueltig?(%{typ: t}, w) when t in [:kalender, :messwerte, :zustaende], do: is_list(w) and Enum.all?(w, &is_integer/1)
 end

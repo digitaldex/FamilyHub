@@ -26,7 +26,20 @@ Kalender werden alle 15, Nachrichten alle 10 und das Wetter alle 20 Minuten abge
 3. Nach Werten suchen und sie anklicken. Name, Symbol, Nachkommastellen und eine Farbe ab einem Grenzwert lassen sich je Wert einstellen.
 4. Im Editor das Modul **Messwerte** einfügen. Im Modul **Wetter** kann „Aktuelle Temperatur von“ statt des Wetterdienstes ein eigener Fühler sein.
 
-Abgefragt werden nur die gewählten Werte, alle 10 Sekunden. Kurze Aussetzer eines Sensors überbrückt FamilyHub bis zu 2 Minuten mit dem letzten Wert. Kommt 5 Minuten nichts Neues, erscheint ein Strich statt eines veralteten Werts, und das Wettermodul nimmt wieder den Wetterdienst.
+**Zustände für die Statusleiste** stehen darunter und werden genauso gesucht. FamilyHub schlägt Text, Symbol und Art vor:
+
+| Art | Erscheint in der Leiste |
+|---|---|
+| Fenster | solange der Kontakt „on“ meldet, zusammengefasst als „Offen: Bad, Küche“ |
+| Alarmanlage | solange sie scharf ist |
+| Gerät | wenn Wasch- oder Spülmaschine fertig ist. Wähle dafür den Betriebszustand des Geräts oder den Leistungssensor der Steckdose |
+| Zustand | solange etwas anderes „on“ oder „open“ meldet |
+
+Meldet ein Gerät seinen Betriebszustand selbst (z. B. über Home Connect), zählt der Wechsel von „run“ auf „finished“. Bei einem Leistungssensor gilt es als gestartet, wenn es eine Minute lang mehr als 40 W zieht, und als fertig, wenn es danach 10 Minuten unter 10 W bleibt. Die Meldung verschwindet beim nächsten Start, spätestens nach 2 Stunden. Startet FamilyHub mitten im Programm neu, erkennt es ein Gerät mit Betriebszustand sofort wieder, eines mit Leistungssensor erst, wenn es erneut heizt oder schleudert.
+
+Das Modul **Statusleiste** zeigt links die Zustände und rechts auf Wunsch Messwerte. Sind vier oder mehr Fenster offen, nennt es nur die Anzahl. Antwortet ein Kontakt nicht, steht dort „Fenster: unbekannt“ statt „Alle Fenster zu“.
+
+Abgefragt werden nur die gewählten Werte und Zustände, alle 10 Sekunden. Kurze Aussetzer eines Sensors überbrückt FamilyHub bis zu 2 Minuten mit dem letzten Wert. Kommt 5 Minuten nichts Neues, erscheint ein Strich statt eines veralteten Werts, und das Wettermodul nimmt wieder den Wetterdienst.
 
 **Symbole nach Stichwort:** Kommt ein Wort wie „Abfall“ im Titel eines Termins vor, steht das passende Symbol davor.
 

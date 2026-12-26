@@ -31,6 +31,7 @@ defmodule FamilyHubWeb.EditorLive do
       bedarf: Displays.bedarf(),
       messwerte: Displays.messwerte(),
       werteliste: for(w <- FamilyHub.HomeAssistant.werte(), do: %{id: w["id"], name: w["name"]}),
+      zustandliste: for(z <- FamilyHub.HomeAssistant.zustaende(), do: %{id: z["id"], name: z["name"]}),
       daten: Daten.mit_beispielen(),
       katalog: Modul.katalog(),
       stil: Layout.standard_stil(),

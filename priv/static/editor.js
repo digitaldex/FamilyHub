@@ -332,8 +332,9 @@ export const Editor = {
           h("option", { value: "", selected: wert == null }, f.leer || "–"),
           ...this.S.werteliste.map((x) => h("option", { value: x.id, selected: x.id === wert }, x.name))));
       case "messwerte":
+      case "zustaende":
       case "kalender": {
-        const quelle = f.typ === "kalender" ? this.S.kalender : this.S.werteliste;
+        const quelle = { kalender: this.S.kalender, messwerte: this.S.werteliste, zustaende: this.S.zustandliste }[f.typ];
         const alle = quelle.map((x) => x.id);
         return h("div", { class: "stapel" }, f.titel, ...(alle.length ? quelle.map((x) => h("label", { class: "q" },
           h("span", {}, x.farbe && h("span", { style: `color:${x.farbe}` }, "● "), x.name),
@@ -343,7 +344,7 @@ export const Editor = {
             wert = alle.every((i) => an.has(i)) ? null : [...an];
             nimm(wert);
             fertig();
-          } }))) : [h("small", {}, f.typ === "kalender" ? "Noch kein Kalender angelegt, siehe Quellen." : "Noch keine Werte angelegt, siehe Quellen, Home Assistant.")]));
+          } }))) : [h("small", {}, f.typ === "kalender" ? "Noch kein Kalender angelegt, siehe Quellen." : `Noch keine ${f.typ === "zustaende" ? "Zustände" : "Werte"} angelegt, siehe Quellen, Home Assistant.`)]));
       }
     }
     return h("p", {}, `Unbekannter Feldtyp ${f.typ}`);
