@@ -2,15 +2,16 @@
 // Bekommt über die Eigenschaft "zustand":
 // {einstellungen: {werte, beschriftung, pille}, daten: {zeit, werte: [{id, name, symbol, wert, einheit, stellen, grenze, farbe}]}, sprache}
 const NS_WERTE = "http://www.w3.org/2000/svg";
+// gefüllt, in der Textfarbe; feste Zeichnungen, nie Texte aus Daten
 const BILD_WERTE = {
-  Blitz: "M13 2L5 14h6l-1 8 8-12h-6z",
-  Sonne: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2",
-  Batterie: "M3 8h15v8H3zM21 11v2M6 11v2M9 11v2",
-  Thermometer: "M10 13V5a2 2 0 1 1 4 0v8a4 4 0 1 1-4 0zM12 9v8",
-  Tropfen: "M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z",
-  Haus: "M3 11l9-8 9 8M5 10v10h14V10",
-  Flamme: "M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 3-5 0 2 1 3 2 3 1-3 0-6 1-9z",
-  Auto: "M4 16v-4l2-5h12l2 5v4zM4 16v3M20 16v3M7 13h.01M17 13h.01",
+  Blitz: '<path stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M13.5 2L5 13.5h6L9.8 22 19 10h-6.2z"/>',
+  Sonne: '<circle cx="12" cy="12" r="5"/><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M12 1.8v2M12 20.2v2M1.8 12h2M20.2 12h2M4.8 4.8l1.4 1.4M17.8 17.8l1.4 1.4M4.8 19.2l1.4-1.4M17.8 6.2l1.4-1.4"/>',
+  Batterie: '<path d="M3.5 6h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-14a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM3.5 8v8h14V8zM20.5 9.5h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1z"/><path d="M5 9.5h8v5H5z"/>',
+  Thermometer: '<path opacity=".35" d="M12 3a2 2 0 0 1 2 2v9.3a4 4 0 1 1-4 0V5a2 2 0 0 1 2-2z"/><path d="M12 1.5A3.5 3.5 0 0 1 15.5 5v8.5a5.5 5.5 0 1 1-7 0V5A3.5 3.5 0 0 1 12 1.5zM12 3.5A1.5 1.5 0 0 0 10.5 5v9.600a3.5 3.5 0 1 0 3 0V5A1.5 1.5 0 0 0 12 3.5z"/><path d="M11 8h2v7.5a2.5 2.5 0 1 1-2 0z"/>',
+  Tropfen: '<path d="M12 1.8c4.5 5.4 7.2 9 7.2 12.7a7.2 7.2 0 0 1-14.4 0C4.8 10.8 7.5 7.2 12 1.8zM8.6 14a1 1 0 0 0-2 .2 5.4 5.4 0 0 0 4.3 5.3 1 1 0 0 0 .4-2A3.4 3.4 0 0 1 8.6 14z"/>',
+  Haus: '<path d="M12 1.9a1.5 1.5 0 0 1 1 .4l9 8.2a1 1 0 0 1-.7 1.7H20V20a2 2 0 0 1-2 2h-3.5v-6.5h-5V22H6a2 2 0 0 1-2-2v-7.8H2.7A1 1 0 0 1 2 10.5l9-8.2a1.5 1.5 0 0 1 1-.4z"/>',
+  Flamme: '<path d="M12.3 1.5c.9 4.2 6.7 6.4 6.7 12.7a7 7 0 0 1-14 0c0-2.7 1.3-4.8 3.2-6.1.1 1.7.7 2.7 1.7 3 .9-3 .3-6.3 2.4-9.6zM12 13c-.2 1.8-2.7 2.5-2.7 5a2.7 2.7 0 0 0 5.4 0c0-2-1.9-2.8-2.7-5z"/>',
+  Auto: '<path d="M7 4.5h10a2 2 0 0 1 1.9 1.3L20.5 10A2.5 2.5 0 0 1 22 12.3V20a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-1.5h-13V20a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-7.7A2.5 2.5 0 0 1 3.5 10l1.6-4.2A2 2 0 0 1 7 4.5zM7.2 6.5L5.9 10h12.2l-1.3-3.5zM6 12.7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM18 12.7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>',
 };
 const VERALTET = 5 * 60000; // danach kein Wert mehr, lieber nichts als etwas Falsches
 
@@ -29,7 +30,7 @@ class KdWerte extends HTMLElement {
       .rund .p{background:rgb(0 0 0/.35);border-radius:2em;padding:.4em .9em .4em .7em}
       .p b{font-weight:500}
       .p span{opacity:.8;font-size:.85em}
-      svg{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+      svg{width:1.2em;height:1.2em;flex:none;fill:currentColor;fill-rule:evenodd}
       .h{font-size:.7em;opacity:.7}
     </style><div class="w"></div>`;
     this.#w = this.shadowRoot.querySelector(".w");
@@ -92,10 +93,9 @@ class KdWerte extends HTMLElement {
         e.className = "p";
         if (p.f) e.style.color = p.f;
         if (p.s) {
-          const s = document.createElementNS(NS_WERTE, "svg"), pfad = document.createElementNS(NS_WERTE, "path");
+          const s = document.createElementNS(NS_WERTE, "svg");
           s.setAttribute("viewBox", "0 0 24 24");
-          pfad.setAttribute("d", BILD_WERTE[p.s]);
-          s.append(pfad);
+          s.innerHTML = BILD_WERTE[p.s];
           e.append(s);
         }
         if (p.n) e.append(Object.assign(document.createElement("span"), { textContent: p.n }));

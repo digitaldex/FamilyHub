@@ -45,7 +45,10 @@ with sync_playwright() as p:
     zeige(); soll("alles zu, ohne Messwerte", "Alle Fenster zu")
     zeige(werte=None); soll("mit Messwert", "Alle Fenster zu|432 W"); foto("zu")
     tv.evaluate("window.marke = 1")
+    symbol = lambda: tv.evaluate("document.querySelector('kd-status').shadowRoot.querySelector('svg').innerHTML")
+    zu = symbol()
     Z["binary_sensor.f0"][0] = Z["binary_sensor.f2"][0] = "on"; soll("zwei offen, mit Namen", "Offen: Bad, Schlafzimmer|432 W")
+    ok("offenes Fenster hat ein eigenes Symbol", symbol() != zu)
     Z["alarm_control_panel.haus"][0] = "armed_home"; soll("Alarmanlage aktiv", "Offen: Bad, Schlafzimmer|Alarmanlage aktiv|432 W"); foto("offen")
     Z["binary_sensor.f1"][0] = Z["binary_sensor.f3"][0] = "on"; soll("ab vier die Anzahl", "4 offen|Alarmanlage aktiv|432 W")
     ok("ohne Neuladen", tv.evaluate("window.marke === 1"))
@@ -55,4 +58,12 @@ with sync_playwright() as p:
     zeige(); Z["binary_sensor.f4"][0] = "unavailable"; time.sleep(12); ok("kurzer Aussetzer wird überbrückt", text() == "Alle Fenster zu")
     tv.evaluate("""() => { const e = document.querySelector('kd-status'); const f = Date.now; Date.now = () => f() + 6 * 60000; e.connectedCallback(); }""")
     ok("veraltet: keine falsche Entwarnung", text() == "Keine aktuellen Daten")
+    # alle Symbole auf einem Bild
+    tv.evaluate("""() => { const z = (n, i) => ({ id: i, name: n, art: "Zustand", symbol: n, farbe: "#ffffff", aktiv: true });
+      const N = ["Fenster", "Fenster offen", "Tür", "Schild", "Waschmaschine", "Spülmaschine", "Glocke", "Licht", "Haus", "Blitz", "Sonne", "Batterie", "Thermometer", "Tropfen", "Flamme", "Auto"];
+      document.body.innerHTML = ""; document.body.style.cssText = "background:#2b3340;color:#fff;font-size:44px;overflow:auto";
+      for (let i = 0; i < N.length; i += 3) { const e = document.createElement("kd-status"); e.style.height = "100px"; document.body.append(e);
+        e.zustand = { einstellungen: {}, daten: { zeit: new Date(Date.now()).toISOString(), werte: [], zustaende: N.slice(i, i + 3).map(z) } }; } }""")
+    ok("alle Symbole gezeichnet", tv.evaluate("[...document.querySelectorAll('kd-status')].reduce((n, e) => n + e.shadowRoot.querySelectorAll('svg').length, 0)") == 16)
+    tv.screenshot(path="/tmp/bild/status-symbole.png", clip={"x": 0, "y": 0, "width": 1080, "height": 620})
     print("Fehler:", fehler)
